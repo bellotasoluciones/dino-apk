@@ -6,16 +6,16 @@ Proyecto de recuperación y reconstrucción de **Dino 1.0.38 para Android**, a p
 Recuperar todo lo técnicamente posible, documentarlo y reconstruir un proyecto Android editable. Se distingue el material extraído del código descompilado y del código que debamos reconstruir.
 
 ## Estado actual
-- [x] APK original localizado y preservado en el entorno de trabajo.
-- [x] Inventario ZIP inicial: 581 entradas y 5 DEX.
+- [x] APK original localizada y preservada en el entorno de trabajo.
+- [x] Inventario ZIP: 581 entradas y 5 DEX.
 - [x] Manifiesto Android decodificado e inspeccionado.
-- [x] Identificado el paquete, versión, SDK, permisos y componentes Android.
-- [x] Inventariadas 1.516 clases propias de Dino a partir de los índices DEX.
-- [x] Identificados módulos y pantallas por nombres de clases y métodos.
-- [x] Inventariados recursos gráficos, fuentes, XML y bibliotecas nativas.
-- [ ] Descompilar los cuerpos de los métodos DEX a Kotlin/Java legible.
-- [ ] Extraer y convertir recursos binarios compilados a formatos editables.
-- [ ] Identificar endpoints y revisar secretos antes de publicar resultados.
+- [x] Identificados paquete, versión, SDK, permisos y componentes.
+- [x] Inventariadas clases, módulos y recursos.
+- [x] JADX 1.5.7 preparado y ejecutado mediante CLI.
+- [x] Primera descompilación parcial de `classes3.dex`: 204 archivos Java generados.
+- [ ] Completar la descompilación de todos los DEX.
+- [ ] Decodificar recursos Android y revisar assets.
+- [ ] Revisar endpoints y secretos antes de publicar resultados.
 - [ ] Reconstruir proyecto Gradle/Android Studio.
 - [ ] Compilar, instalar y comparar con la APK original.
 
@@ -25,10 +25,16 @@ La APK no se incorpora todavía al repositorio. Su huella permite verificar el a
 - Tamaño: 25,299,896 bytes
 - SHA-256: `e9ca040b34f98fda1d6cd379c947f410f9ea499e024db2133ca078fd62ebfa54`
 
-## Estructura
-- `docs/`: inventario, análisis y registro de recuperación.
-- `recovered/manifest/`: manifiesto decodificado.
-- `app/`: se creará al reconstruir el proyecto Android.
+## Documentación
+- `docs/APK_INVENTORY.md`: inventario de la APK.
+- `docs/RECOVERED_COMPONENTS.md`: mapa de clases y módulos.
+- `docs/DEX_ANALYSIS.md`: análisis inicial de DEX.
+- `docs/RESOURCE_INVENTORY.md`: recursos y bibliotecas.
+- `docs/JADX_DECOMPILATION.md`: estado y límites de la primera descompilación.
+- `recovered/manifest/AndroidManifest.decoded.md`: manifiesto decodificado.
+
+## Código descompilado
+El primer paquete parcial generado por JADX está guardado en la biblioteca de archivos de ChatGPT en `/Dino Recovery/dino-classes3-decompiled.zip`. Aún no está incorporado como ZIP al repositorio GitHub; se documenta expresamente para no confundirlo con archivos ya versionados.
 
 ## Criterios
 1. Conservar intacta la APK original.
